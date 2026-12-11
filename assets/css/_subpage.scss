@@ -744,3 +744,76 @@
     margin-top: 0;
   }
 }
+
+/* =================================
+  サイトのご利用条件・個人情報保護方針
+================================= */
+.page-policy {
+  &__inner {
+    width: min(calc(100% - 40px), 900px);
+    margin: 0 auto;
+    padding: 56px 0 85px;
+
+    @include sp {
+      padding: 36px 0 55px;
+    }
+  }
+
+  &__section {
+    & + & {
+      margin-top: 36px;
+
+      @include sp {
+        margin-top: 28px;
+      }
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #45c6a4;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.45;
+
+      @include sp {
+        font-size: 19px;
+      }
+    }
+
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    p + p {
+      margin-top: 10px;
+    }
+
+    a {
+      color: #217861;
+      text-decoration: underline;
+      text-underline-offset: .2em;
+    }
+  }
+
+  &__list {
+    margin: 8px 0 14px;
+    padding-left: 1.5em;
+    font-size: clamp(.875rem, .83rem + .23vw, 1rem);
+
+    li {
+      list-style: decimal;
+
+      & + li {
+        margin-top: 6px;
+      }
+    }
+  }
+
+  &__address {
+    margin-top: 14px;
+    font-style: normal;
+  }
+}

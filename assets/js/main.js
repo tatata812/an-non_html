@@ -564,6 +564,7 @@ gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', function () {
       '.page-document__contact-link',
       '.subpage-tel',
       '.page-contact__form',
+      '.page-policy__section',
       '.top-hall__lead',
       '.top-hall__map',
       '.top-hall__desc',

@@ -2769,6 +2769,69 @@
 }
 
 /* =================================
+  サイトのご利用条件・個人情報保護方針
+================================= */
+.page-policy__inner {
+  width: min(100% - 40px, 900px);
+  margin: 0 auto;
+  padding: 56px 0 85px;
+}
+@media (max-width: 600px) {
+  .page-policy__inner {
+    padding: 36px 0 55px;
+  }
+}
+.page-policy__section + .page-policy__section {
+  margin-top: 36px;
+}
+@media (max-width: 600px) {
+  .page-policy__section + .page-policy__section {
+    margin-top: 28px;
+  }
+}
+.page-policy__section h2 {
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #45c6a4;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+@media (max-width: 600px) {
+  .page-policy__section h2 {
+    font-size: 19px;
+  }
+}
+.page-policy__section h3 {
+  margin: 18px 0 8px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.page-policy__section p + p {
+  margin-top: 10px;
+}
+.page-policy__section a {
+  color: #217861;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.page-policy__list {
+  margin: 8px 0 14px;
+  padding-left: 1.5em;
+  font-size: clamp(0.875rem, 0.83rem + 0.23vw, 1rem);
+}
+.page-policy__list li {
+  list-style: decimal;
+}
+.page-policy__list li + li {
+  margin-top: 6px;
+}
+.page-policy__address {
+  margin-top: 14px;
+  font-style: normal;
+}
+
+/* =================================
   ベース
 ================================= */
 * {
