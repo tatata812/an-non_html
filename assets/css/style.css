@@ -1708,6 +1708,11 @@
   text-align: center;
   color: #ff71a6;
 }
+@media (max-width: 600px) {
+  .top-hall__desc-line {
+    display: block;
+  }
+}
 .top-hall__list {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -2074,6 +2079,19 @@
 /* =================================
   下層ページ共通
 ================================= */
+@media (max-width: 600px) {
+  .wrap--subpage main {
+    padding-top: 66px;
+  }
+  .wrap--subpage .header {
+    top: 0;
+  }
+  .wrap--subpage .header__nav {
+    top: 66px;
+    bottom: calc(66px + env(safe-area-inset-bottom));
+  }
+}
+
 .subpage__heading {
   padding: 24px 20px;
   background: #fdf4f7;
@@ -2125,7 +2143,7 @@
   gap: clamp(8px, 1.7vw, 24px);
   width: -moz-fit-content;
   width: fit-content;
-  margin-top: 8px;
+  margin: 8px auto 0;
   color: #f00;
   font-family: "Roboto Condensed", sans-serif;
   font-size: 68px;
@@ -2221,6 +2239,7 @@
   min-height: 160px;
   margin-top: 42px;
   padding: 24px min(6vw, 82px);
+  padding-left: min(8vw, 96px);
   border: 0;
   border-radius: 100px;
   background: #3fa9f5;
@@ -2235,6 +2254,7 @@
     min-height: 0;
     margin-top: 30px;
     padding: 24px clamp(22px, 7vw, 46px);
+    padding-left: clamp(28px, 9vw, 52px);
     box-shadow: 7px 8px 0 rgba(63, 169, 245, 0.5);
   }
 }

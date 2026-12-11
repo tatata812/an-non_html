@@ -158,20 +158,10 @@ $(function () {
   }
 
 
-  /* -------------------------------
-    初期実行
-  -------------------------------- */
-
-  updateSpHeader();
-
-
-  /* -------------------------------
-    スクロール・リサイズ
-  -------------------------------- */
-
-  $(window).on('scroll resize', function () {
+  if (document.querySelector('.page-top')) {
     updateSpHeader();
-  });
+    $(window).on('scroll resize', updateSpHeader);
+  }
 
   /* =================================
     ページ内リンク　ヘッダーの高さ考慮
@@ -534,34 +524,101 @@ if (document.querySelector('.page-top')) {
 }
 
 /* =================================
-  お問い合わせ
+  下層ページ・お問い合わせ
 ================================= */
-gsap.from('.top-contact__heading', {
-  scrollTrigger: {
-    trigger: '.top-contact',
-    start: 'top 80%',
-    once: true
-  },
-  y: 25,
-  opacity: 0,
-  duration: .8,
-  ease: 'power2.out'
-});
+gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', function () {
+  const subpage = document.querySelector('.subpage');
 
-gsap.from('.top-contact__item', {
-  scrollTrigger: {
-    trigger: '.top-contact__list',
-    start: 'top 85%',
-    once: true
-  },
-  y: 30,
-  opacity: 0,
-  duration: .7,
-  stagger: .15,
-  ease: 'power2.out',
-  onComplete: function () {
-    gsap.set('.top-contact__item', {
-      clearProps: 'transform'
+  if (subpage) {
+    const title = subpage.querySelector('.subpage__title');
+
+    gsap.from(title, {
+      y: 14,
+      opacity: 0,
+      duration: .55,
+      ease: 'power2.out'
+    });
+
+    function reveal(target, trigger, stagger = 0) {
+      gsap.from(target, {
+        scrollTrigger: {
+          trigger: trigger,
+          start: 'top 92%',
+          once: true
+        },
+        y: 18,
+        opacity: 0,
+        immediateRender: false,
+        duration: .55,
+        ease: 'power2.out',
+        stagger: stagger,
+        onComplete: function () {
+          gsap.set(target, { clearProps: 'opacity,transform' });
+        }
+      });
+    }
+
+    const sections = subpage.querySelectorAll([
+      '.page-document__lead',
+      '.page-document__download',
+      '.page-document__contact-link',
+      '.subpage-tel',
+      '.page-contact__form',
+      '.top-hall__lead',
+      '.top-hall__map',
+      '.top-hall__desc',
+      '.hall-detail__gallery',
+      '.hall-detail__info',
+      '.hall-detail__map'
+    ].join(', '));
+
+    sections.forEach(function (section) {
+      reveal(section, section);
+    });
+
+    subpage.querySelectorAll('.top-hall__list').forEach(function (list) {
+      const cards = list.querySelectorAll('.top-hall__card');
+
+      if (window.matchMedia('(max-width: 600px)').matches) {
+        cards.forEach(function (card) {
+          reveal(card, card);
+        });
+      } else if (cards.length) {
+        reveal(cards, list, .09);
+      }
     });
   }
+
+  /* =================================
+    お問い合わせ
+  ================================= */
+  gsap.from('.top-contact__heading', {
+    scrollTrigger: {
+      trigger: '.top-contact',
+      start: 'top 80%',
+      once: true
+    },
+    y: 25,
+    opacity: 0,
+    duration: .8,
+    ease: 'power2.out'
+  });
+
+  gsap.from('.top-contact__item', {
+    scrollTrigger: {
+      trigger: '.top-contact__list',
+      start: 'top 85%',
+      once: true
+    },
+    y: 30,
+    opacity: 0,
+    duration: .7,
+    stagger: .15,
+    ease: 'power2.out',
+    onComplete: function () {
+      gsap.set('.top-contact__item', {
+        clearProps: 'transform'
+      });
+    }
+  });
 });
