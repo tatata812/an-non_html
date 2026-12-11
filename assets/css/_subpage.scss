@@ -2,160 +2,726 @@
 
 /* 下層ページスタイルシート */
 
-
 /* =================================
-下層ページ共通
- ================================= */
-
+  下層ページ共通
+================================= */
 .subpage {
+  &__heading {
+    padding: 24px 20px;
+    background: #fdf4f7;
+    text-align: center;
 
-  &__ {}
+    @include sp {
+      padding: 24px 15px;
+    }
+  }
 
-  &__ {}
+  &__title {
+    color: #45c6a4;
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 1.4;
 
-  &__ {}
-
-  &__ {}
-
-  &__ {}
-
-  &__ {}
-
-  &__ {}
-
-  &__ {}
-
-  &__ {}
-
-  &__ {}
-
+    @include sp {
+      font-size: 32px;
+    }
+  }
 }
 
 /* =================================
+  下層ページ共通の電話・お問い合わせ案内
+================================= */
+.subpage-tel {
+  padding: 20px clamp(20px, 4vw, 46px) 24px;
+  border: 1px solid #45c6a4;
+  border-radius: 26px;
+  text-align: left;
 
- ================================= */
+  @include sp {
+    padding: 16px 12px 18px;
+    border-radius: 18px;
+  }
 
-.aaa {
+  &__lead {
+    font-size: 18px;
 
-  &__ {}
+    @include sp {
+      font-size: 14px;
+    }
+  }
 
-  &__ {}
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: clamp(8px, 1.7vw, 24px);
+    width: fit-content;
+    margin-top: 8px;
+    color: #f00;
+    font-family: "Roboto Condensed", sans-serif;
+    font-size: 68px;
+    font-weight: 600;
+    line-height: 1.15;
+    text-decoration: none;
+    white-space: nowrap;
 
-  &__ {}
+    @include sp {
+      font-size: clamp(18px, 8.3vw, 56px);
+    }
 
-  &__ {}
+    img {
+      display: block;
+      flex-shrink: 0;
+      width: 58px;
+      height: auto;
 
-  &__ {}
+      @include sp {
+        width: clamp(24px, 9vw, 46px);
+      }
+    }
+  }
 
-  &__ {}
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 10px;
+    margin-top: 10px;
 
-  &__ {}
+    li {
+      padding: 3px 12px;
+      border: 1px solid #45c6a4;
+      border-radius: 6px;
+      font-size: 14px;
 
-  &__ {}
+      @include sp {
+        padding: 3px 6px;
+        font-size: 11px;
+      }
+    }
+  }
+}
 
-  &__ {}
+.subpage-contact.top-contact {
+  padding-top: 78px;
+  padding-bottom: 118px;
+  background: #f7f7f7;
 
-  &__ {}
+  @include tab {
+    padding-top: 50px;
+    padding-bottom: 65px;
+  }
 
-  &__ {}
+  .top-contact__inner {
+    width: min(100%, 816px);
+  }
 
-  &__ {}
-
-  &__ {}
-
-  &__ {}
-
-  &__ {}
-
-  &__ {}
-
-  &__ {}
-
-
+  .top-contact__list {
+    @include tab {
+      grid-template-columns: 1fr;
+      gap: 50px;
+      width: min(100%, 390px);
+      margin: 45px auto 0;
+    }
+  }
 }
 
 /* =================================
+  資料請求
+================================= */
+.page-document {
+  &__body {
+    padding: 52px 20px 86px;
 
- ================================= */
+    @include sp {
+      padding: 38px 20px 58px;
+    }
+  }
 
-.aaa {
+  &__inner {
+    width: min(100%, 584px);
+    margin: 0 auto;
+    text-align: center;
+  }
 
-  &__ {}
+  &__lead {
+    display: inline-block;
+    text-align: left;
+  }
 
-  &__ {}
+  &__download {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    min-height: 160px;
+    margin-top: 42px;
+    padding: 24px min(6vw, 82px);
+    border: 0;
+    border-radius: 100px;
+    background: #3fa9f5;
+    box-shadow: 14px 14px 0 rgba(63, 169, 245, .5);
+    color: #fff;
+    text-align: left;
+    text-decoration: none;
+    transition: opacity .3s;
 
-  &__ {}
+    @include sp {
+      min-height: 0;
+      margin-top: 30px;
+      padding: 24px clamp(22px, 7vw, 46px);
+      box-shadow: 7px 8px 0 rgba(63, 169, 245, .5);
+    }
 
-  &__ {}
+    &:disabled {
+      opacity: 1;
+    }
 
-  &__ {}
+    img {
+      display: block;
+      flex-shrink: 0;
+      width: 52px;
+      height: auto;
 
-  &__ {}
+      @include sp {
+        width: clamp(26px, 8vw, 42px);
+      }
+    }
+  }
 
-  &__ {}
+  &__download-text {
+    font-family: "Noto Sans JP", sans-serif;
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 1.3;
 
-  &__ {}
+    @include sp {
+      font-size: clamp(20px, 6.2vw, 36px);
+    }
 
-  &__ {}
+    span {
+      display: block;
+      font-size: .8em;
+    }
+  }
 
-  &__ {}
+  &__contact-link {
+    margin-top: 64px;
+    color: #45c6a4;
 
-  &__ {}
+    @include sp {
+      margin-top: 36px;
+    }
 
-  &__ {}
+    a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: .35em;
+    }
+  }
 
-  &__ {}
+  &__tel {
+    margin-top: 56px;
 
-  &__ {}
-
-  &__ {}
-
-  &__ {}
-
-  &__ {}
-
-
+    @include sp {
+      margin-top: 36px;
+    }
+  }
 }
 
 /* =================================
+  お問い合わせ
+================================= */
+.page-contact {
+  &__body {
+    padding: 54px 20px 94px;
 
- ================================= */
+    @include sp {
+      padding: 38px 20px 65px;
+    }
+  }
 
-.aaa {
+  &__tel {
+    width: min(100%, 584px);
+    margin: 0 auto;
+  }
 
-  &__ {}
+  &__form {
+    width: min(100%, 654px);
+    margin: 72px auto 0;
 
-  &__ {}
+    @include sp {
+      margin-top: 44px;
+    }
+  }
 
-  &__ {}
+  &__fields {
+    border: 1px solid #ddd;
+  }
 
-  &__ {}
+  &__row {
+    display: grid;
+    grid-template-columns: minmax(0, 31%) minmax(0, 1fr);
 
-  &__ {}
+    & + & {
+      border-top: 1px solid #ddd;
+    }
 
-  &__ {}
+    @include sp {
+      grid-template-columns: 1fr;
+    }
+  }
 
-  &__ {}
+  &__heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 15px 10px;
+    background: #e4f7f1;
+    font-size: 13px;
+    font-weight: 600;
 
-  &__ {}
+    @include sp {
+      padding: 10px 14px;
+      font-size: 14px;
+    }
+  }
 
-  &__ {}
+  &__badge {
+    flex-shrink: 0;
+    margin-top: 2px;
+    padding: 0 4px;
+    border-radius: 2px;
+    background: #696969;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.5;
 
-  &__ {}
+    &--required {
+      background: #c84817;
+    }
+  }
 
-  &__ {}
+  &__field {
+    min-width: 0;
+    padding: 14px 22px;
 
-  &__ {}
+    @include sp {
+      padding: 12px 14px 16px;
+    }
+  }
 
-  &__ {}
+  &__choices {
+    display: grid;
+    gap: 4px;
+  }
 
-  &__ {}
+  &__choice {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    font-size: 13px;
+    cursor: pointer;
 
-  &__ {}
+    input {
+      flex-shrink: 0;
+      width: 14px;
+      height: 14px;
+      margin: 0;
+      accent-color: #45c6a4;
+    }
+  }
 
-  &__ {}
+  &__input {
+    display: block;
+    width: 100%;
+    min-height: 34px;
+    padding: 6px 10px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.5;
 
-  &__ {}
+    @include sp {
+      font-size: 16px;
+    }
 
+    &::placeholder {
+      color: #767676;
+    }
 
+    &--message {
+      min-height: 148px;
+      resize: vertical;
+    }
+  }
+
+  &__note {
+    margin-top: 8px;
+    color: #595959;
+    font-size: 11px;
+
+    p {
+      color: inherit;
+      font-size: inherit;
+    }
+
+    a {
+      color: #217861;
+      text-decoration: underline;
+      text-underline-offset: .25em;
+    }
+
+    &--document {
+      margin-top: 12px;
+      color: #176a9e;
+
+      a {
+        color: inherit;
+      }
+    }
+  }
+
+  &__examples {
+    padding-left: 1.25em;
+
+    li {
+      list-style: disc;
+    }
+  }
+
+  &__submit {
+    position: relative;
+    display: block;
+    width: min(100%, 242px);
+    min-height: 64px;
+    margin: 58px auto 0;
+    padding: 12px 36px 12px 18px;
+    border: 0;
+    border-radius: 40px;
+    background: #45c6a4;
+    box-shadow: 5px 6px 0 rgba(69, 198, 164, .45);
+    color: #fff;
+    font-size: 18px;
+
+    @include sp {
+      min-height: 54px;
+      margin-top: 36px;
+      font-size: 16px;
+    }
+
+    &::after {
+      position: absolute;
+      top: 50%;
+      right: 18px;
+      width: 10px;
+      height: 10px;
+      border-top: 2px solid #fff;
+      border-right: 2px solid #fff;
+      content: "";
+      transform: translateY(-50%) rotate(45deg);
+    }
+
+    &:disabled {
+      opacity: 1;
+    }
+  }
+}
+
+/* =================================
+  斎場案内
+================================= */
+.page-hall.top-hall {
+  padding: 44px 20px 105px;
+  background: #fff;
+
+  @include sp {
+    padding: 35px 15px 60px;
+  }
+
+  .top-hall__inner {
+    width: min(100%, 1180px);
+  }
+
+  .top-hall__lead {
+    margin: 0;
+    text-align: center;
+  }
+
+  .top-hall__list {
+    margin-top: 48px;
+
+    @include tab {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include sp {
+      grid-template-columns: 1fr;
+      margin-top: 30px;
+    }
+  }
+
+  .top-hall__card {
+    scroll-margin-top: 90px;
+  }
+
+  .top-hall__image {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .top-hall__body {
+    min-height: 0;
+    padding-bottom: 10px;
+  }
+
+  .top-hall__map {
+    margin: 24px auto 14px;
+
+    @include sp {
+      margin-top: 32px;
+    }
+  }
+}
+
+.page-hall__image--placeholder {
+  background: #e5e5e5;
+}
+
+/* =================================
+  斎場詳細
+================================= */
+.hall-detail {
+  &__gallery {
+    width: min(calc(100% - 120px), 800px);
+    margin: 50px auto 0;
+
+    @include sp {
+      width: calc(100% - 32px);
+      margin-top: 32px;
+    }
+  }
+
+  &__stage {
+    position: relative;
+  }
+
+  &__photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+
+    &--placeholder {
+      display: grid;
+      place-items: center;
+      color: #595959;
+      font-size: 14px;
+    }
+  }
+
+  &__arrow {
+    position: absolute;
+    top: 50%;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    background: #fff;
+    color: #45c6a4;
+    cursor: pointer;
+    transform: translateY(-50%);
+
+    &:hover {
+      opacity: .8;
+    }
+
+    &::before {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 12px;
+      height: 12px;
+      border-top: 2px solid currentColor;
+      border-right: 2px solid currentColor;
+      content: "";
+      transform: translate(-65%, -50%) rotate(45deg);
+    }
+
+    &--prev {
+      right: calc(100% + 8px);
+
+      &::before {
+        transform: translate(-35%, -50%) rotate(225deg);
+      }
+
+      @include sp {
+        right: auto;
+        left: 6px;
+      }
+    }
+
+    &--next {
+      left: calc(100% + 8px);
+
+      @include sp {
+        right: 6px;
+        left: auto;
+      }
+    }
+  }
+
+  &__thumbs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 32px;
+
+    @include sp {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+  }
+
+  &__thumb {
+    display: block;
+    border-radius: 2px;
+
+    &[aria-current="true"] {
+      outline: 2px solid #45c6a4;
+      outline-offset: 4px;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  &__status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  &__info {
+    position: relative;
+    display: grid;
+    grid-template-columns: 53% 47%;
+    width: min(calc(100% - 32px), 625px);
+    margin: 60px auto 35px;
+    border: 1px solid #c9a5df;
+    border-radius: 14px;
+
+    &::after {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      border-top: 10px solid #c9a5df;
+      border-right: 10px solid transparent;
+      border-left: 10px solid transparent;
+      content: "";
+      transform: translateX(-50%);
+    }
+
+    @include sp {
+      grid-template-columns: 1fr;
+      margin-top: 40px;
+      margin-bottom: 26px;
+    }
+  }
+
+  &__specs {
+    padding: 18px 20px;
+
+    @include sp {
+      padding: 12px 15px;
+    }
+  }
+
+  &__spec {
+    display: grid;
+    grid-template-columns: 6em minmax(0, 1fr);
+    gap: 8px;
+    padding: 8px 0;
+
+    & + & {
+      border-top: 1px dotted #c9a5df;
+    }
+
+    dt,
+    dd {
+      font-size: 13px;
+    }
+
+    a {
+      color: inherit;
+    }
+  }
+
+  &__features {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(max-content, 1fr));
+    align-content: start;
+    gap: 10px;
+    padding: 20px;
+    border-radius: 0 13px 13px 0;
+    background: #f3edf8;
+
+    @include sp {
+      padding: 15px;
+      border-radius: 0 0 13px 13px;
+    }
+
+    li {
+      padding: 5px 6px;
+      border-radius: 4px;
+      background: #fff;
+      color: #795595;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+  }
+
+  &__map {
+    display: block;
+    width: 100%;
+    height: clamp(310px, 31vw, 460px);
+    border: 0;
+  }
+
+  &__map-link {
+    width: min(calc(100% - 40px), 1180px);
+    margin: 12px auto 0;
+    text-align: right;
+  }
+}
+
+.hall-detail__info--tokiwa {
+  margin-bottom: 12px;
+
+  &::after {
+    display: none;
+  }
+}
+
+.page-hall--related.top-hall {
+  padding-top: 50px;
+  padding-bottom: 65px;
+
+  .top-hall__list {
+    margin-top: 0;
+  }
 }

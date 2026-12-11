@@ -81,7 +81,7 @@ $(function () {
       SP以外
     -------------------------------- */
 
-    if ($(window).width() > 767) {
+    if (!window.matchMedia('(max-width: 600px)').matches) {
 
       $header
         .removeClass('is-fixed')
@@ -221,29 +221,75 @@ $(function () {
   });
 
 
-/* =================================
-  ご家族の声
-================================= */
-$('.top-voice__slider').slick({
-  slidesToShow: 3,
-  slidesToScroll: 1,
-  infinite: true,
-  dots: false,
-  arrows: true,
-  prevArrow: '<button type="button" class="slick-prev"><img src="assets/img/common/slider-arrow-prev.png" alt="前へ"></button>',
-  nextArrow: '<button type="button" class="slick-next"><img src="assets/img/common/slider-arrow-next.png" alt="次へ"></button>',
-  responsive: [
-    {
-      breakpoint: 768,
-      settings: {
-        slidesToShow: 1,
-        slidesToScroll: 1,
-        centerMode: true,
-        centerPadding: '55px'
-      }
+  /* =================================
+    斎場写真ギャラリー
+  ================================= */
+  document.querySelectorAll('[data-hall-gallery]').forEach(function (gallery) {
+    const photo = gallery.querySelector('[data-hall-photo]');
+    const status = gallery.querySelector('[data-hall-status]');
+    const thumbs = Array.from(gallery.querySelectorAll('[data-hall-thumb]'));
+    const arrows = gallery.querySelectorAll('[data-hall-step]');
+    let current = 0;
+
+    function showPhoto(index) {
+      thumbs[current].removeAttribute('aria-current');
+      current = (index + thumbs.length) % thumbs.length;
+      const thumb = thumbs[current];
+      const description = thumb.querySelector('img').alt;
+
+      photo.setAttribute('src', thumb.getAttribute('href'));
+      photo.alt = description;
+      thumb.setAttribute('aria-current', 'true');
+      status.textContent = (current + 1) + ' / ' + thumbs.length + '：' + description;
     }
-  ]
-});
+
+    thumbs.forEach(function (thumb, index) {
+      thumb.addEventListener('click', function (event) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        showPhoto(index);
+      });
+    });
+
+    arrows.forEach(function (arrow) {
+      arrow.hidden = false;
+      arrow.addEventListener('click', function () {
+        showPhoto(current + Number(arrow.dataset.hallStep));
+      });
+    });
+
+    gallery.addEventListener('keydown', function (event) {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      showPhoto(current + (event.key === 'ArrowLeft' ? -1 : 1));
+    });
+  });
+
+  if ($('.top-voice__slider').length) {
+    /* =================================
+      ご家族の声
+    ================================= */
+    $('.top-voice__slider').slick({
+      slidesToShow: 3,
+      slidesToScroll: 1,
+      infinite: true,
+      dots: false,
+      arrows: true,
+      prevArrow: '<button type="button" class="slick-prev"><img src="assets/img/common/slider-arrow-prev.png" alt="前へ"></button>',
+      nextArrow: '<button type="button" class="slick-next"><img src="assets/img/common/slider-arrow-next.png" alt="次へ"></button>',
+      responsive: [
+        {
+          breakpoint: 768,
+          settings: {
+            slidesToShow: 1,
+            slidesToScroll: 1,
+            centerMode: true,
+            centerPadding: '55px'
+          }
+        }
+      ]
+    });
+  }
 
 });
 
@@ -255,96 +301,193 @@ $('.top-voice__slider').slick({
 gsap.registerPlugin(ScrollTrigger);
 
 
-/* =================================
-  メインビジュアル
-================================= */
+if (document.querySelector('.page-top')) {
+  /* =================================
+    メインビジュアル
+  ================================= */
 
-const mvTl = gsap.timeline({
-  defaults: {
-    ease: 'power2.out'
-  }
-});
+  const mvTl = gsap.timeline({
+    defaults: {
+      ease: 'power2.out'
+    }
+  });
 
-// パネル
-mvTl.from('.top-mv__panel', {
-  y: 30,
-  opacity: 0,
-  duration: .8
-});
+  // パネル
+  mvTl.from('.top-mv__panel', {
+    y: 30,
+    opacity: 0,
+    duration: .8
+  });
 
-// エリア・葬祭式場テキスト
-mvTl.from('.top-mv__area', {
-  y: 15,
-  opacity: 0,
-  duration: .6
-}, '-=.4');
+  // エリア・葬祭式場テキスト
+  mvTl.from('.top-mv__area', {
+    y: 15,
+    opacity: 0,
+    duration: .6
+  }, '-=.4');
 
-// メイン見出し
-mvTl.from('.top-mv__title', {
-  y: 20,
-  opacity: 0,
-  duration: .7
-}, '-=.4');
+  // メイン見出し
+  mvTl.from('.top-mv__title', {
+    y: 20,
+    opacity: 0,
+    duration: .7
+  }, '-=.4');
 
-// プラン名
-mvTl.from('.top-mv__plan-title', {
-  y: 20,
-  opacity: 0,
-  duration: .6
-}, '-=.35');
+  // プラン名
+  mvTl.from('.top-mv__plan-title', {
+    y: 20,
+    opacity: 0,
+    duration: .6
+  }, '-=.35');
 
-// 料金
-mvTl.from('.top-mv__price', {
-  y: 15,
-  opacity: 0,
-  duration: .6
-}, '-=.4');
+  // 料金
+  mvTl.from('.top-mv__price', {
+    y: 15,
+    opacity: 0,
+    duration: .6
+  }, '-=.4');
 
-// 人物
-mvTl.from('.top-mv__person', {
-  x: 40,
-  opacity: 0,
-  duration: .9
-}, '-=.7');
+  // 人物
+  mvTl.from('.top-mv__person', {
+    x: 40,
+    opacity: 0,
+    duration: .9
+  }, '-=.7');
 
 
-/* =================================
-  まずはご相談ください
-================================= */
+  /* =================================
+    まずはご相談ください
+  ================================= */
 
-gsap.from('.top-consult__heading', {
-  scrollTrigger: {
-    trigger: '.top-consult',
-    start: 'top 80%',
-    once: true
-  },
-  y: 25,
-  opacity: 0,
-  duration: .8,
-  ease: 'power2.out'
-});
-
-gsap.from('.top-consult__card > *', {
-  scrollTrigger: {
-    trigger: '.top-consult__list',
-    start: 'top 80%',
-    once: true
-  },
-  y: 20,
-  opacity: 0,
-  duration: .7,
-  stagger: .08,
-  ease: 'power2.out'
-});
-
-/* =================================
-  ご相談・資料請求
-================================= */
-
-gsap.utils.toArray('.top-cta__block').forEach(function (block) {
-  gsap.from(block, {
+  gsap.from('.top-consult__heading', {
     scrollTrigger: {
-      trigger: block,
+      trigger: '.top-consult',
+      start: 'top 80%',
+      once: true
+    },
+    y: 25,
+    opacity: 0,
+    duration: .8,
+    ease: 'power2.out'
+  });
+
+  gsap.from('.top-consult__card > *', {
+    scrollTrigger: {
+      trigger: '.top-consult__list',
+      start: 'top 80%',
+      once: true
+    },
+    y: 20,
+    opacity: 0,
+    duration: .7,
+    stagger: .08,
+    ease: 'power2.out'
+  });
+
+  /* =================================
+    ご相談・資料請求
+  ================================= */
+
+  gsap.utils.toArray('.top-cta__block').forEach(function (block) {
+    gsap.from(block, {
+      scrollTrigger: {
+        trigger: block,
+        start: 'top 85%',
+        once: true
+      },
+      y: 25,
+      opacity: 0,
+      duration: .8,
+      ease: 'power2.out'
+    });
+  });
+
+  /* =================================
+    プランのご案内
+  ================================= */
+
+  gsap.from('.top-plan__card', {
+    scrollTrigger: {
+      trigger: '.top-plan__list',
+      start: 'top 82%',
+      once: true
+    },
+    opacity: 0,
+    duration: .7,
+    stagger: .15,
+    ease: 'power2.out'
+  });
+
+  gsap.from('.top-plan__card .top-plan__image, .top-plan__card .top-plan__body', {
+    scrollTrigger: {
+      trigger: '.top-plan__list',
+      start: 'top 82%',
+      once: true
+    },
+    y: 30,
+    duration: .7,
+    ease: 'power2.out'
+  });
+
+  /* =================================
+    ご葬儀の流れ
+  ================================= */
+
+  gsap.from('.top-flow__heading', {
+    scrollTrigger: {
+      trigger: '.top-flow',
+      start: 'top 80%',
+      once: true
+    },
+    y: 25,
+    opacity: 0,
+    duration: .8,
+    ease: 'power2.out'
+  });
+
+  gsap.from('.top-flow__item', {
+    scrollTrigger: {
+      trigger: '.top-flow__list',
+      start: 'top 80%',
+      once: true
+    },
+    y: 25,
+    opacity: 0,
+    duration: .7,
+    stagger: .15,
+    ease: 'power2.out'
+  });
+
+  gsap.from('.top-flow__more', {
+    scrollTrigger: {
+      trigger: '.top-flow__more',
+      start: 'top 90%',
+      once: true
+    },
+    y: 15,
+    opacity: 0,
+    duration: .6,
+    ease: 'power2.out'
+  });
+
+  /* =================================
+    斎場案内
+  ================================= */
+  gsap.from('.top-hall__heading', {
+    scrollTrigger: {
+      trigger: '.top-hall',
+      start: 'top 80%',
+      once: true
+    },
+    y: 25,
+    opacity: 0,
+    duration: .8,
+    ease: 'power2.out'
+  });
+
+  gsap.from('.top-hall__map', {
+    scrollTrigger: {
+      trigger: '.top-hall__map',
       start: 'top 85%',
       once: true
     },
@@ -353,137 +496,42 @@ gsap.utils.toArray('.top-cta__block').forEach(function (block) {
     duration: .8,
     ease: 'power2.out'
   });
-});
 
-/* =================================
-  プランのご案内
-================================= */
+  gsap.from('.top-hall__card', {
+    scrollTrigger: {
+      trigger: '.top-hall__list',
+      start: 'top 85%',
+      once: true
+    },
+    y: 30,
+    opacity: 0,
+    duration: .7,
+    stagger: .15,
+    ease: 'power2.out',
+    onComplete: function () {
+      gsap.set('.top-hall__card', {
+        clearProps: 'transform'
+      });
+    }
+  });
 
-gsap.from('.top-plan__card', {
-  scrollTrigger: {
-    trigger: '.top-plan__list',
-    start: 'top 82%',
-    once: true
-  },
-  opacity: 0,
-  duration: .7,
-  stagger: .15,
-  ease: 'power2.out'
-});
-
-gsap.from('.top-plan__card .top-plan__image, .top-plan__card .top-plan__body', {
-  scrollTrigger: {
-    trigger: '.top-plan__list',
-    start: 'top 82%',
-    once: true
-  },
-  y: 30,
-  duration: .7,
-  ease: 'power2.out'
-});
-
-/* =================================
-  ご葬儀の流れ
-================================= */
-
-gsap.from('.top-flow__heading', {
-  scrollTrigger: {
-    trigger: '.top-flow',
-    start: 'top 80%',
-    once: true
-  },
-  y: 25,
-  opacity: 0,
-  duration: .8,
-  ease: 'power2.out'
-});
-
-gsap.from('.top-flow__item', {
-  scrollTrigger: {
-    trigger: '.top-flow__list',
-    start: 'top 80%',
-    once: true
-  },
-  y: 25,
-  opacity: 0,
-  duration: .7,
-  stagger: .15,
-  ease: 'power2.out'
-});
-
-gsap.from('.top-flow__more', {
-  scrollTrigger: {
-    trigger: '.top-flow__more',
-    start: 'top 90%',
-    once: true
-  },
-  y: 15,
-  opacity: 0,
-  duration: .6,
-  ease: 'power2.out'
-});
-
-/* =================================
-  斎場案内
-================================= */
-gsap.from('.top-hall__heading', {
-  scrollTrigger: {
-    trigger: '.top-hall',
-    start: 'top 80%',
-    once: true
-  },
-  y: 25,
-  opacity: 0,
-  duration: .8,
-  ease: 'power2.out'
-});
-
-gsap.from('.top-hall__map', {
-  scrollTrigger: {
-    trigger: '.top-hall__map',
-    start: 'top 85%',
-    once: true
-  },
-  y: 25,
-  opacity: 0,
-  duration: .8,
-  ease: 'power2.out'
-});
-
-gsap.from('.top-hall__card', {
-  scrollTrigger: {
-    trigger: '.top-hall__list',
-    start: 'top 85%',
-    once: true
-  },
-  y: 30,
-  opacity: 0,
-  duration: .7,
-  stagger: .15,
-  ease: 'power2.out',
-  onComplete: function () {
-    gsap.set('.top-hall__card', {
-      clearProps: 'transform'
-    });
-  }
-});
-
-gsap.from('.top-hall__more', {
-  scrollTrigger: {
-    trigger: '.top-hall__more',
-    start: 'top 90%',
-    once: true
-  },
-  y: 15,
-  opacity: 0,
-  duration: .6,
-  ease: 'power2.out',
-  onComplete: function () {
-    gsap.set('.top-hall__more', {
-      clearProps: 'transform'
-    });
-  }
-});
+  gsap.from('.top-hall__more', {
+    scrollTrigger: {
+      trigger: '.top-hall__more',
+      start: 'top 90%',
+      once: true
+    },
+    y: 15,
+    opacity: 0,
+    duration: .6,
+    ease: 'power2.out',
+    onComplete: function () {
+      gsap.set('.top-hall__more', {
+        clearProps: 'transform'
+      });
+    }
+  });
+}
 
 /* =================================
   お問い合わせ

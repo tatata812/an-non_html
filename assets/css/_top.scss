@@ -2044,6 +2044,10 @@
 
   &__item {
     text-align: center;
+
+    &--tel {
+      container-type: inline-size;
+    }
   }
 
   &__button {
@@ -2076,6 +2080,20 @@
     &--tel {
       background: #f00;
       box-shadow: 7px 8px 0 rgba(255, 0, 0, .45);
+
+      @container (max-width: 360px) {
+        gap: 10px;
+        padding-inline: 12px;
+
+        .top-contact__icon {
+          width: 48px;
+          height: 48px;
+        }
+
+        .top-contact__button-text {
+          font-size: clamp(10px, 4cqi, 12px);
+        }
+      }
     }
 
     &--document {
@@ -2113,12 +2131,13 @@
 
   &__tel-number {
     color: #fff;
-    font-size: 38px;
+    font-size: clamp(18px, 8.5cqi, 38px);
     font-weight: 600;
     line-height: 1;
+    white-space: nowrap;
 
-    @include sp {
-      font-size: clamp(27px, 8vw, 34px);
+    @media (max-width: 900px) {
+      font-size: clamp(18px, 8cqi, 28px);
     }
   }
 
@@ -2127,6 +2146,10 @@
     font-size: 29px;
     font-weight: 500;
     line-height: 1.2;
+
+    @media (max-width: 900px) {
+      font-size: 25px;
+    }
 
     @include sp {
       font-size: 24px;
@@ -2138,6 +2161,10 @@
     color: rgba(255, 255, 255, .75);
     font-size: 16px;
     line-height: 1;
+
+    @media (max-width: 900px) {
+      font-size: 13px;
+    }
 
     strong {
       font-size: 1.25em;
